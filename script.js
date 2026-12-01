@@ -1,46 +1,11 @@
 
 const destinations = [
   {
-    name: "Kyoto",
+    name: "Tokyo",
     country: "Japan",
     continent: "Asia",
     description: "Lost between temples, lanterns and quiet streets.",
     image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85"
-  },
-  {
-    name: "Dolomites",
-    country: "Italy",
-    continent: "Europe",
-    description: "Mountain mornings, alpine lakes and endless trails.",
-    image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85"
-  },
-  {
-    name: "New York",
-    country: "United States",
-    continent: "America",
-    description: "Concrete jungle, late nights and city lights.",
-    image: "https://images.unsplash.com/photo-149 NYC_PLACEHOLDER?auto=format&fit=crop&w=900&q=85"
-  },
-  {
-    name: "Bali",
-    country: "Indonesia",
-    continent: "Asia",
-    description: "Slow days, tropical skies and ocean sunsets.",
-    image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85"
-  },
-  {
-    name: "Marrakech",
-    country: "Morocco",
-    continent: "Africa",
-    description: "A colorful maze of markets, culture and magic.",
-    image: "https://images.unsplash.com/photo-1597212618440-806262de4f6b?auto=format&fit=crop&w=900&q=85"
-  },
-  {
-    name: "Amalfi Coast",
-    country: "Italy",
-    continent: "Europe",
-    description: "Sea views, summer evenings and Italian slow living.",
-    image: "https://images.unsplash.com/photo-1533587851505-f2b9c9b8b2f3?auto=format&fit=crop&w=900&q=85"
   }
 ];
 
@@ -227,6 +192,10 @@ form.addEventListener("submit", e => {
   const image = document.getElementById("placeImage").value.trim();
   const description = document.getElementById("placeDescription").value.trim();
   const continent = document.getElementById("placeContinent").value;
+
+  if(image == ""){
+    image = "default.png"
+  }
 
   if (!name || !country || !image || !description || !continent) return;
 
