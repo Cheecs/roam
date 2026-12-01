@@ -1,16 +1,20 @@
 
 const destinations = [
-
+    {
+        name: "Esempio",
+        country: "Immaginazione",
+        continent: "Europe",
+        description: "Esempio di destinazione",
+        image: "default.png"
+    }
 ];
-
-// Replace this example image if it doesn't load:
-// https://images.unsplash.com/photo-151 NYC_PLACEHOLDER
 
 const grid = document.getElementById("destinationGrid");
 const count = document.getElementById("destinationCount");
 const searchInput = document.getElementById("searchInput");
 const filterButtons = document.querySelectorAll(".filter-btn");
 const emptyState = document.getElementById("emptyState");
+let showFavoritesOnly = false;
 
 const modal = document.getElementById("modalBackdrop");
 const openModalBtn = document.getElementById("openModal");
@@ -65,7 +69,9 @@ function renderDestinations() {
 
         const matchesSearch = searchable.includes(searchTerm.toLowerCase());
 
-        return matchesFilter && matchesSearch;
+        const matchesFavorites = !showFavoritesOnly || favorites.includes(place.name);
+
+        return matchesFilter && matchesSearch && matchesFavorites;
     });
 
     grid.innerHTML = "";
@@ -278,6 +284,20 @@ const observer = new IntersectionObserver(entries => {
 
 document.querySelectorAll(".reveal").forEach(element => {
     observer.observe(element);
+});
+
+// All places / Favorites toggle
+const listToggleButtons = document.querySelectorAll(".list-toggle-btn");
+
+listToggleButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    listToggleButtons.forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
+
+    showFavoritesOnly = button.dataset.list === "favorites";
+
+    renderDestinations();
+  });
 });
 
 // Initial render
