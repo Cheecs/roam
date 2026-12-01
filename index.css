@@ -1313,3 +1313,66 @@ select:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
 }
+
+/* FIX MOBILE HORIZONTAL OVERFLOW */
+
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  position: relative;
+}
+
+/* Background glow */
+.background-glow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(100vw, 650px);
+  max-width: 100%;
+  height: 500px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Evita che le sezioni escano dallo schermo */
+.navbar,
+.hero,
+.destinations-section,
+.footer {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Protezione immagini e card */
+.destination-grid {
+  width: 100%;
+  min-width: 0;
+}
+
+.destination-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Mantieni lo scroll SOLO nei filtri */
+@media (max-width: 650px) {
+  .filters {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  .toolbar {
+    width: 100%;
+    overflow: hidden;
+  }
+}
