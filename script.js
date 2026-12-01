@@ -1,3 +1,8 @@
+
+const destinations = [
+
+];
+
 // Replace this example image if it doesn't load:
 // https://images.unsplash.com/photo-151 NYC_PLACEHOLDER
 
