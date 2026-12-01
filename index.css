@@ -969,3 +969,347 @@ button {
     background: rgba(255, 130, 150, .08);
     border-color: rgba(255, 130, 150, .15);
 }
+
+
+/* =========================================
+   ROAM - RESPONSIVE IMPROVEMENTS
+========================================= */
+
+/* Evita overflow orizzontali */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+.destination-grid,
+.toolbar,
+.section-header,
+.card-content {
+  min-width: 0;
+}
+
+/* DESKTOP TOOLBAR */
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(190px, 220px);
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: nowrap;
+  min-width: 0;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.list-toggle {
+  display: flex;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.list-toggle-btn {
+  white-space: nowrap;
+}
+
+.search-box {
+  width: 100%;
+  min-width: 0;
+}
+
+.search-box input {
+  width: 100%;
+  min-width: 0;
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
+
+  .toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 15px;
+  }
+
+  .filters {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding-bottom: 5px;
+  }
+
+  .search-box {
+    grid-column: 1 / -1;
+  }
+
+  .destination-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card-image {
+    height: 210px;
+  }
+
+  .hero {
+    padding-top: 80px;
+  }
+}
+
+/* SMARTPHONE */
+@media (max-width: 650px) {
+
+  /* NAVIGATION */
+  .navbar {
+    height: 68px;
+    padding: 0 20px;
+  }
+
+  .nav-cta {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 65px 20px 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(52px, 12vw, 66px);
+    letter-spacing: -3px;
+  }
+
+  .hero-description {
+    max-width: 340px;
+    line-height: 1.8;
+  }
+
+  .hero-image {
+    height: 250px;
+    margin-top: 45px;
+  }
+
+  .hero-image img {
+    object-position: center;
+  }
+
+  .hero-bottom {
+    margin-top: 20px;
+  }
+
+  /* DESTINATIONS SECTION */
+  .destinations-section {
+    padding: 80px 20px 65px;
+  }
+
+  .section-header {
+    gap: 22px;
+  }
+
+  .section-header h2 {
+    font-size: 43px;
+  }
+
+  .add-btn {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  /* FILTER TOOLBAR */
+  .toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    margin-top: 30px;
+    width: 100%;
+  }
+
+  /* Continent filters: horizontal scrolling */
+  .filters {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    gap: 7px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 3px 0 9px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 10px 15px;
+    font-size: 11px;
+  }
+
+  /* All places / Favorites */
+  .list-toggle {
+    display: flex;
+    width: 100%;
+    padding: 4px;
+    gap: 4px;
+    border-radius: 7px;
+  }
+
+  .list-toggle-btn {
+    flex: 1;
+    min-width: 0;
+    min-height: 43px;
+    padding: 10px 8px;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  /* Search */
+  .search-box {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+  }
+
+  .search-box input {
+    width: 100%;
+    font-size: 13px;
+  }
+
+  /* DESTINATION GRID */
+  .destination-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .card-image {
+    height: clamp(200px, 58vw, 270px);
+  }
+
+  .card-content {
+    padding: 18px;
+  }
+
+  .card-content h3 {
+    font-size: 23px;
+  }
+
+  .card-content p {
+    min-height: 0;
+  }
+
+  /* COUNTER */
+  .list-meta {
+    font-size: 8px;
+    letter-spacing: 1px;
+    gap: 8px;
+  }
+
+  /* MODAL */
+  .modal-backdrop {
+    padding: 12px;
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 440px;
+    max-height: 88dvh;
+    overflow-y: auto;
+    padding: 27px 20px;
+  }
+
+  .modal input,
+  .modal select {
+    min-height: 45px;
+  }
+
+  /* FOOTER */
+  .footer {
+    padding: 35px 20px;
+    gap: 15px;
+  }
+}
+
+/* SMALL SMARTPHONES */
+@media (max-width: 380px) {
+
+  .navbar {
+    padding: 0 14px;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .nav-cta {
+    font-size: 10px;
+    padding: 9px;
+  }
+
+  .hero {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .destinations-section {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .hero h1 {
+    font-size: 49px;
+  }
+
+  .section-header h2 {
+    font-size: 38px;
+  }
+
+  .list-toggle-btn {
+    font-size: 11px;
+  }
+
+  .card-footer span {
+    font-size: 9px;
+  }
+}
+
+/* TABLET LANDSCAPE / LARGE TABLETS */
+@media (min-width: 651px) and (max-width: 1000px) {
+
+  .list-toggle {
+    justify-self: end;
+  }
+
+  .search-box {
+    max-width: 100%;
+  }
+}
+
+/* ACCESSIBILITY */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
