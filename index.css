@@ -533,6 +533,39 @@ button {
   background: rgba(70,25,40,.75);
 }
 
+/* DELETE DESTINATION BUTTON */
+
+.delete-btn {
+  position: absolute;
+  top: 13px;
+  right: 56px;
+
+  width: 34px;
+  height: 34px;
+
+  background: rgba(8, 13, 22, .7);
+  backdrop-filter: blur(10px);
+
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 50%;
+
+  color: #dbe5f1;
+  font-size: 21px;
+  font-weight: 300;
+
+  display: grid;
+  place-items: center;
+
+  transition: .25s ease;
+}
+
+.delete-btn:hover {
+  background: rgba(255, 75, 90, .15);
+  border-color: rgba(255, 100, 110, .45);
+  color: #ff7b88;
+  transform: scale(1.1);
+}
+
 .card-content {
   padding: 20px;
 }
