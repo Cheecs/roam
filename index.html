@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROAM — Where next?</title>
+  <meta name="description" content="Our shared travel bucket list." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+  <div class="background-glow"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a class="logo" href="#">
+      <span class="logo-icon">R</span>
+      ROAM<span class="logo-dot">.</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="#destinations">Destinations</a>
+      <a href="#about">Our story</a>
+    </div>
+
+    <a href="#destinations" class="nav-cta">
+      Explore list <span>↗</span>
+    </a>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="about">
+    <div class="hero-content reveal">
+      <div class="eyebrow">
+        <span class="status-dot"></span>
+        THE FRIENDS TRAVEL PROJECT
+      </div>
+
+      <h1>We don't know<br>
+        <span class="gradient-text">where yet.</span>
+      </h1>
+
+      <p class="hero-description">
+        Places we dream about, plans we haven't made,
+        and adventures waiting to happen.
+        All in one place.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#destinations" class="primary-btn">
+          Explore our bucket list <span>↗</span>
+        </a>
+        <span class="hero-caption">Made by us, for us.</span>
+      </div>
+    </div>
+
+    <div class="hero-image reveal">
+      <img
+        src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85"
+        alt="Montagne immerse nella luce del tramonto"
+      />
+
+      <div class="image-overlay"></div>
+
+      <div class="image-tag">
+        <span class="tag-circle">✳</span>
+        <div>
+          <strong>Somewhere out there</strong>
+          <small>Our next adventure awaits</small>
+        </div>
+      </div>
+
+      <div class="hero-image-number">01 — ∞</div>
+    </div>
+
+    <div class="hero-bottom">
+      <span>SCROLL TO DISCOVER</span>
+      <div class="scroll-line"></div>
+      <span class="hero-bottom-right">TRAVEL MORE · WORRY LESS</span>
+    </div>
+  </header>
+
+  <!-- DESTINATIONS -->
+  <main id="destinations" class="destinations-section">
+
+    <div class="section-header reveal">
+      <div>
+        <div class="eyebrow">THE LIST <span class="eyebrow-number">/ 001</span></div>
+        <h2>Places to <span class="muted-title">be.</span></h2>
+        <p class="section-description">
+          The places we've saved. The places we'll go.
+        </p>
+      </div>
+
+      <button class="add-btn" id="openModal">
+        <span class="add-icon">＋</span> Add a destination
+      </button>
+    </div>
+
+    <!-- FILTERS & SEARCH -->
+    <div class="toolbar reveal">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="All">All places</button>
+        <button class="filter-btn" data-filter="Europe">Europe</button>
+        <button class="filter-btn" data-filter="Asia">Asia</button>
+        <button class="filter-btn" data-filter="America">America</button>
+        <button class="filter-btn" data-filter="Africa">Africa</button>
+      </div>
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input type="text" id="searchInput" placeholder="Search a place..." />
+      </div>
+    </div>
+
+    <!-- COUNTER -->
+    <div class="list-meta reveal">
+      <span><span class="meta-dot"></span> OUR BUCKET LIST</span>
+      <span id="destinationCount">00 DESTINATIONS</span>
+    </div>
+
+    <!-- GRID -->
+    <div class="destination-grid" id="destinationGrid">
+      <!-- Cards generated via JS -->
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      <span>✳</span>
+      <h3>No places found.</h3>
+      <p>Try searching for something else.</p>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <a class="logo footer-logo" href="#">
+      <span class="logo-icon">R</span>
+      ROAM<span class="logo-dot">.</span>
+    </a>
+
+    <p>Collect places. Make memories.</p>
+
+    <span class="footer-year">OUR WORLD, OUR LIST. © 2026</span>
+  </footer>
+
+  <!-- ADD DESTINATION MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+
+      <div class="eyebrow">ADD TO THE LIST / 002</div>
+      <h2>Somewhere <span class="gradient-text">new.</span></h2>
+      <p class="modal-description">Let's find our next adventure.</p>
+
+      <form id="destinationForm">
+        <label>
+          Destination name
+          <input type="text" id="placeName" placeholder="e.g. Kyoto" required />
+        </label>
+
+        <label>
+          Country
+          <input type="text" id="placeCountry" placeholder="e.g. Japan" required />
+        </label>
+
+        <label>
+          Image URL
+          <input type="url" id="placeImage" placeholder="https://..." required />
+        </label>
+
+        <label>
+          Description
+          <input type="text" id="placeDescription" placeholder="Why do we want to go?" required />
+        </label>
+
+        <label>
+          Continent
+          <select id="placeContinent" required>
+            <option value="" disabled selected>Select continent</option>
+            <option value="Europe">Europe</option>
+            <option value="Asia">Asia</option>
+            <option value="America">America</option>
+            <option value="Africa">Africa</option>
+          </select>
+        </label>
+
+        <button type="submit" class="primary-btn modal-submit">
+          Add to bucket list <span>↗</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
