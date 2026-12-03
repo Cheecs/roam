@@ -1,46 +1,64 @@
 
-const destinations = [
-    {
-        name: "Esempio",
-        country: "Immaginazione",
-        continent: "Europe",
-        description: "Esempio di destinazione",
-        image: "default.png"
-    }
-];
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
+import {
+    getFirestore,
+    collection,
+    addDoc,
+    deleteDoc,
+    doc,
+    onSnapshot
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+// FIREBASE CONFIGURATION
+const firebaseConfig = {
+    apiKey: "AIzaSyAxv2wilaSy284GNXzX9f3WAJ37BZs59DA",
+    authDomain: "roam-ab66a.firebaseapp.com",
+    projectId: "roam-ab66a",
+    storageBucket: "roam-ab66a.firebasestorage.app",
+    messagingSenderId: "859282629434",
+    appId: "1:859282629434:web:f293719849f2c55494a603"
+};
+
+// INITIALIZE FIREBASE
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const destinationsRef = collection(db, "destinations");
+
+// DOM ELEMENTS
 const grid = document.getElementById("destinationGrid");
 const count = document.getElementById("destinationCount");
 const searchInput = document.getElementById("searchInput");
 const filterButtons = document.querySelectorAll(".filter-btn");
 const emptyState = document.getElementById("emptyState");
+
 let showFavoritesOnly = false;
 
 const modal = document.getElementById("modalBackdrop");
 const openModalBtn = document.getElementById("openModal");
-const closeModalBtn = document.getElementElementById
-    ? document.getElementById("closeModal")
-    : document.getElementById("closeModal");
+const closeModalBtn = document.getElementById("closeModal");
 
 const form = document.getElementById("destinationForm");
 
 let currentFilter = "All";
 let searchTerm = "";
 
-// Load user-added destinations & favorites
-let customDestinations = JSON.parse(
-    localStorage.getItem("roam-custom") || "[]"
-);
+// FIRESTORE DESTINATIONS
+let customDestinations = [];
 
+// FAVORITES (LOCAL STORAGE)
 let favorites = JSON.parse(
     localStorage.getItem("roam-favorites") || "[]"
 );
 
 function saveData() {
-    localStorage.setItem("roam-custom", JSON.stringify(customDestinations));
-    localStorage.setItem("roam-favorites", JSON.stringify(favorites));
+    localStorage.setItem(
+        "roam-favorites",
+        JSON.stringify(favorites)
+    );
 }
 
+// HTML SECURITY
 function escapeHTML(str) {
     return String(str).replace(/[&<>"']/g, char => ({
         "&": "&amp;",
@@ -51,14 +69,39 @@ function escapeHTML(str) {
     })[char]);
 }
 
+// ALL DESTINATIONS
 function allDestinations() {
-    return [...destinations, ...customDestinations];
+    return [...customDestinations];
 }
 
+// REAL-TIME FIRESTORE LISTENER
+onSnapshot(destinationsRef, snapshot => {
+
+    customDestinations = snapshot.docs.map(document => ({
+        id: document.id,
+        ...document.data()
+    }));
+
+    // Newest destinations first
+    customDestinations.sort(
+        (a, b) => (b.createdAt || 0) - (a.createdAt || 0)
+    );
+
+    renderDestinations();
+
+}, error => {
+    console.error("Firestore error:", error);
+    alert("Unable to load destinations. Please try again later.");
+});
+
+// RENDER DESTINATIONS
 function renderDestinations() {
+
     const filtered = allDestinations().filter(place => {
+
         const matchesFilter =
-            currentFilter === "All" || place.continent === currentFilter;
+            currentFilter === "All" ||
+            place.continent === currentFilter;
 
         const searchable = (
             place.name + " " +
@@ -67,107 +110,135 @@ function renderDestinations() {
             place.continent
         ).toLowerCase();
 
-        const matchesSearch = searchable.includes(searchTerm.toLowerCase());
+        const matchesSearch =
+            searchable.includes(searchTerm.toLowerCase());
 
-        const matchesFavorites = !showFavoritesOnly || favorites.includes(place.name);
+        const matchesFavorites =
+            !showFavoritesOnly ||
+            favorites.includes(place.name);
 
         return matchesFilter && matchesSearch && matchesFavorites;
     });
 
     grid.innerHTML = "";
 
-    count.textContent = `${String(filtered.length).padStart(2, "0")} DESTINATIONS`;
+    count.textContent =
+        `${String(filtered.length).padStart(2, "0")} DESTINATIONS`;
 
-    emptyState.style.display = filtered.length === 0 ? "block" : "none";
+    emptyState.style.display =
+        filtered.length === 0 ? "block" : "none";
 
     filtered.forEach((place, index) => {
-        const isFavorite = favorites.includes(place.name);
 
-        const canDelete = customDestinations.some(
-            item => item.name === place.name
-        );
+        const isFavorite = favorites.includes(place.name);
 
         const card = document.createElement("article");
         card.className = "destination-card";
         card.style.animationDelay = `${index * 80}ms`;
 
         card.innerHTML = `
-      <div class="card-image">
-        <img
-          src="${escapeHTML(place.image)}"
-          alt="${escapeHTML(place.name)}"
-          loading="lazy"
-          onerror="this.src='https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85'"
-        />
+            <div class="card-image">
 
-        <span class="card-region">
-          ${escapeHTML(place.continent.toUpperCase())}
-        </span>
-        <button
-        class="favorite-btn ${isFavorite ? "favorited" : ""}"
-        data-name="${escapeHTML(place.name)}"
-        aria-label="Toggle favorite"
-        title="Toggle favorite"
-        >
-        ${isFavorite ? "♥" : "♡"}
-        </button>
+                <img
+                    src="${escapeHTML(place.image || "default.png")}"
+                    alt="${escapeHTML(place.name)}"
+                    loading="lazy"
+                    onerror="this.src='https://images.unsplash.com/photo-150053085085?auto=format&fit=crop&w=900&q=85'"
+                />
 
-        ${canDelete ? `
-            <button
-                class="delete-btn"
-                data-delete="${escapeHTML(place.name)}"
-                aria-label="Delete ${escapeHTML(place.name)}"
-                title="Delete destination"
-            >
-                ×
-            </button>
-            ` : ""
-        }
-      </div>
+                <span class="card-region">
+                    ${escapeHTML(place.continent.toUpperCase())}
+                </span>
 
-      <div class="card-content">
-        <span class="card-country">${escapeHTML(place.country)}</span>
-        <h3>${escapeHTML(place.name)}</h3>
-        <p>${escapeHTML(place.description)}</p>
+                <button
+                    class="favorite-btn ${isFavorite ? "favorited" : ""}"
+                    data-name="${escapeHTML(place.name)}"
+                    aria-label="Toggle favorite"
+                    title="Toggle favorite"
+                >
+                    ${isFavorite ? "♥" : "♡"}
+                </button>
 
-        <div class="card-footer">
-          <span>${isFavorite ? "♥ SAVED TO FAVORITES" : "ON OUR WISH LIST"}</span>
-          <span class="card-number">${String(index + 1).padStart(2, "0")} / ${String(filtered.length).padStart(2, "0")}</span>
-        </div>
-      </div>
-    `;
+                <button
+                    class="delete-btn"
+                    data-delete="${escapeHTML(place.id)}"
+                    aria-label="Delete ${escapeHTML(place.name)}"
+                    title="Delete destination"
+                >
+                    ×
+                </button>
+
+            </div>
+
+            <div class="card-content">
+
+                <span class="card-country">
+                    ${escapeHTML(place.country)}
+                </span>
+
+                <h3>${escapeHTML(place.name)}</h3>
+
+                <p>${escapeHTML(place.description)}</p>
+
+                <div class="card-footer">
+
+                    <span>
+                        ${isFavorite ? "♥ SAVED TO FAVORITES" : "ON OUR WISH LIST"}
+                    </span>
+
+                    <span class="card-number">
+                        ${String(index + 1).padStart(2, "0")} /
+                        ${String(filtered.length).padStart(2, "0")}
+                    </span>
+
+                </div>
+            </div>
+        `;
 
         grid.appendChild(card);
     });
 }
 
-// Filter buttons
+// FILTER BUTTONS
 filterButtons.forEach(button => {
+
     button.addEventListener("click", () => {
-        filterButtons.forEach(btn => btn.classList.remove("active"));
+
+        filterButtons.forEach(btn =>
+            btn.classList.remove("active")
+        );
+
         button.classList.add("active");
 
         currentFilter = button.dataset.filter;
+
         renderDestinations();
     });
 });
 
-// Search
+// SEARCH
 searchInput.addEventListener("input", e => {
+
     searchTerm = e.target.value.trim();
+
     renderDestinations();
 });
 
-// Favorites
+// FAVORITES
 grid.addEventListener("click", e => {
+
     const favoriteBtn = e.target.closest(".favorite-btn");
+
     if (!favoriteBtn) return;
 
     const name = favoriteBtn.dataset.name;
 
     if (favorites.includes(name)) {
+
         favorites = favorites.filter(item => item !== name);
+
     } else {
+
         favorites.push(name);
     }
 
@@ -175,37 +246,57 @@ grid.addEventListener("click", e => {
     renderDestinations();
 });
 
-// Delete destinations
-grid.addEventListener("click", e => {
-  const deleteBtn = e.target.closest(".delete-btn");
-  if (!deleteBtn) return;
+// DELETE DESTINATIONS
+grid.addEventListener("click", async e => {
 
-  const name = deleteBtn.dataset.delete;
+    const deleteBtn = e.target.closest(".delete-btn");
 
-  if (!confirm(`Are you sure you want to delete ${name}?`)) {
-    return;
-  }
+    if (!deleteBtn) return;
 
-  customDestinations = customDestinations.filter(
-    place => place.name !== name
-  );
+    const id = deleteBtn.dataset.delete;
 
-  favorites = favorites.filter(
-    item => item !== name
-  );
+    const place = customDestinations.find(
+        item => item.id === id
+    );
 
-  saveData();
-  renderDestinations();
+    if (!place) return;
+
+    if (!confirm(`Are you sure you want to delete ${place.name}?`)) {
+        return;
+    }
+
+    try {
+
+        await deleteDoc(doc(db, "destinations", id));
+
+        favorites = favorites.filter(
+            item => item !== place.name
+        );
+
+        saveData();
+
+        // onSnapshot automatically updates the grid
+
+    } catch (error) {
+
+        console.error("Delete error:", error);
+        alert("Unable to delete destination. Please try again.");
+    }
 });
 
-// Modal
+// MODAL
 function openModal() {
+
     modal.classList.add("open");
     document.body.style.overflow = "hidden";
-    setTimeout(() => document.getElementById("placeName").focus(), 200);
+
+    setTimeout(() => {
+        document.getElementById("placeName").focus();
+    }, 200);
 }
 
 function closeModal() {
+
     modal.classList.remove("open");
     document.body.style.overflow = "";
 }
@@ -214,70 +305,103 @@ openModalBtn.addEventListener("click", openModal);
 closeModalBtn.addEventListener("click", closeModal);
 
 modal.addEventListener("click", e => {
+
     if (e.target === modal) closeModal();
 });
 
 document.addEventListener("keydown", e => {
+
     if (e.key === "Escape") closeModal();
 });
 
-// Add a new destination
-form.addEventListener("submit", e => {
+// ADD NEW DESTINATION
+form.addEventListener("submit", async e => {
+
     e.preventDefault();
 
-    let imageUrl = document.getElementById("placeImage").value.trim();
+    const imageUrl =
+        document.getElementById("placeImage").value.trim();
 
-    const name = document.getElementById("placeName").value.trim();
-    const country = document.getElementById("placeCountry").value.trim();
-    const image = imageUrl != "" ? imageUrl : "default.png";
-    const description = document.getElementById("placeDescription").value.trim();
-    const continent = document.getElementById("placeContinent").value;
+    const name =
+        document.getElementById("placeName").value.trim();
 
-    if (!name || !country || !image || !description || !continent) return;
+    const country =
+        document.getElementById("placeCountry").value.trim();
+
+    const image =
+        imageUrl !== "" ? imageUrl : "default.png";
+
+    const description =
+        document.getElementById("placeDescription").value.trim();
+
+    const continent =
+        document.getElementById("placeContinent").value;
+
+    if (!name || !country || !description || !continent) return;
 
     const exists = allDestinations().some(
         place => place.name.toLowerCase() === name.toLowerCase()
     );
 
     if (exists) {
+
         alert("This destination is already on the list!");
         return;
     }
 
-    customDestinations.unshift({
-        name,
-        country,
-        image,
-        description,
-        continent
-    });
+    try {
 
-    saveData();
-    form.reset();
-    currentFilter = "All";
-    searchTerm = "";
-    searchInput.value = "";
+        await addDoc(destinationsRef, {
 
-    filterButtons.forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.filter === "All");
-    });
+            name,
+            country,
+            image,
+            description,
+            continent,
+            createdAt: Date.now()
 
-    renderDestinations();
-    closeModal();
+        });
 
-    document.getElementById("destinations").scrollIntoView({
-        behavior: "smooth"
-    });
+        form.reset();
+
+        currentFilter = "All";
+        searchTerm = "";
+        searchInput.value = "";
+
+        filterButtons.forEach(btn => {
+
+            btn.classList.toggle(
+                "active",
+                btn.dataset.filter === "All"
+            );
+        });
+
+        renderDestinations();
+        closeModal();
+
+        document.getElementById("destinations").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    } catch (error) {
+
+        console.error("Add error:", error);
+        alert("Unable to add destination. Please try again.");
+    }
 });
 
-// Reveal animations on scroll
+// REVEAL ANIMATIONS
 const observer = new IntersectionObserver(entries => {
+
     entries.forEach(entry => {
+
         if (entry.isIntersecting) {
+
             entry.target.classList.add("visible");
             observer.unobserve(entry.target);
         }
     });
+
 }, {
     threshold: 0.12
 });
@@ -286,19 +410,23 @@ document.querySelectorAll(".reveal").forEach(element => {
     observer.observe(element);
 });
 
-// All places / Favorites toggle
-const listToggleButtons = document.querySelectorAll(".list-toggle-btn");
+// ALL PLACES / FAVORITES TOGGLE
+const listToggleButtons =
+    document.querySelectorAll(".list-toggle-btn");
 
 listToggleButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    listToggleButtons.forEach(btn => btn.classList.remove("active"));
-    button.classList.add("active");
 
-    showFavoritesOnly = button.dataset.list === "favorites";
+    button.addEventListener("click", () => {
 
-    renderDestinations();
-  });
+        listToggleButtons.forEach(btn =>
+            btn.classList.remove("active")
+        );
+
+        button.classList.add("active");
+
+        showFavoritesOnly =
+            button.dataset.list === "favorites";
+
+        renderDestinations();
+    });
 });
-
-// Initial render
-renderDestinations();
