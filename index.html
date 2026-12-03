@@ -16,7 +16,6 @@
 </head>
 
 <body>
-
     <div class="background-glow"></div>
 
     <!-- NAVBAR -->
@@ -65,7 +64,6 @@
         <div class="hero-image reveal">
             <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85"
                 alt="Montagne immerse nella luce del tramonto" />
-
             <div class="image-overlay"></div>
 
             <div class="image-tag">
@@ -88,7 +86,6 @@
 
     <!-- DESTINATIONS -->
     <main id="destinations" class="destinations-section">
-
         <div class="section-header reveal">
             <div>
                 <div class="eyebrow">THE LIST <span class="eyebrow-number">/ 001</span></div>
@@ -111,15 +108,13 @@
                 <button class="filter-btn" data-filter="Asia">Asia</button>
                 <button class="filter-btn" data-filter="America">America</button>
                 <button class="filter-btn" data-filter="Africa">Africa</button>
+
                 <div class="list-toggle">
-                    <button class="list-toggle-btn active" data-list="all">
-                        All places
-                    </button>
+                    <button class="list-toggle-btn active" data-list="all">All places</button>
                     <button class="list-toggle-btn" data-list="favorites">
                         <span>♡</span> Favorites
                     </button>
                 </div>
-
             </div>
 
             <div class="search-box">
@@ -135,16 +130,13 @@
         </div>
 
         <!-- GRID -->
-        <div class="destination-grid" id="destinationGrid">
-            <!-- Cards generated via JS -->
-        </div>
+        <div class="destination-grid" id="destinationGrid"></div>
 
         <div class="empty-state" id="emptyState">
             <span>✳</span>
             <h3>No places found.</h3>
             <p>Try searching for something else.</p>
         </div>
-
     </main>
 
     <!-- FOOTER -->
@@ -155,7 +147,6 @@
         </a>
 
         <p>Collect places. Make memories.</p>
-
         <span class="footer-year">OUR WORLD, OUR LIST. © 2026</span>
     </footer>
 
@@ -184,9 +175,33 @@
                     <input type="url" id="placeImage" placeholder="https://..." />
                 </label>
 
+                <div class="image-upload-divider">
+                    <span>OR UPLOAD A PHOTO</span>
+                </div>
+
+                <label class="image-upload-label">
+                    Choose image from device
+                    <input
+                        type="file"
+                        id="placeImageFile"
+                        accept="image/jpeg,image/png,image/webp,image/gif"
+                    />
+                </label>
+
+                <p class="image-help" id="imageHelp">
+                    JPG, PNG o WEBP. L'immagine verrà ridimensionata automaticamente.
+                </p>
+
+                <div class="image-preview" id="imagePreview" hidden>
+                    <img id="imagePreviewImg" alt="Anteprima immagine selezionata" />
+                    <button type="button" id="imagePreviewRemove" class="image-preview-remove">
+                        Remove image
+                    </button>
+                </div>
+
                 <label>
                     Description
-                    <input type="text" id="placeDescription" placeholder="Why do we want to go?" />
+                    <input type="text" id="placeDescription" placeholder="Why do we want to go?" required />
                 </label>
 
                 <label>
@@ -209,5 +224,4 @@
 
     <script type="module" src="script.js"></script>
 </body>
-
 </html>

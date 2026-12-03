@@ -1376,3 +1376,95 @@ body {
     overflow: hidden;
   }
 }
+
+
+/* =========================================
+   ROAM - IMAGE URL / LOCAL UPLOAD
+   Append this block to the END of index.css
+========================================= */
+
+.image-upload-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #64748b;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin: 1px 0;
+}
+
+.image-upload-divider::before,
+.image-upload-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: rgba(255, 255, 255, .08);
+}
+
+.modal .image-upload-label input[type="file"] {
+    padding: 9px;
+    color: #9eacc0;
+    cursor: pointer;
+}
+
+.modal .image-upload-label input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 8px 11px;
+    border: 1px solid rgba(114, 170, 255, .25);
+    border-radius: 4px;
+    background: rgba(114, 170, 255, .10);
+    color: #c4d9f7;
+    font: inherit;
+    cursor: pointer;
+}
+
+.image-help {
+    margin-top: -9px;
+    color: #718097;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.image-preview {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    background: #0a111c;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.image-preview[hidden] {
+    display: none;
+}
+
+.image-preview img {
+    width: 76px;
+    height: 62px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.image-preview-remove {
+    border: 1px solid rgba(255, 130, 150, .2);
+    background: rgba(255, 130, 150, .06);
+    color: #ff9aaa;
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-size: 10px;
+    transition: .2s ease;
+}
+
+.image-preview-remove:hover {
+    background: rgba(255, 130, 150, .14);
+}
+
+.modal-submit:disabled {
+    opacity: .65;
+    cursor: wait;
+    transform: none;
+    box-shadow: none;
+}
+
